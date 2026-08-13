@@ -1,0 +1,122 @@
+{
+  "version": "1",
+  "name": "TaskFlow API",
+  "type": "collection",
+  "requests": [
+    {
+      "name": "Health Check",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/health"
+    },
+    {
+      "name": "Register",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/register",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "content": {
+          "name": "John Doe",
+          "email": "john@example.com",
+          "password": "password123"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/login",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "content": {
+          "email": "john@example.com",
+          "password": "password123",
+          "rememberMe": true
+        }
+      }
+    },
+    {
+      "name": "Get Current User",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/me",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{token}}" }]
+    },
+    {
+      "name": "Get Users",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/users",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{token}}" }]
+    },
+    {
+      "name": "Get All Tasks",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/tasks?search=&status=&priority=&sort=dueDate&order=asc&page=1&limit=10",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{token}}" }]
+    },
+    {
+      "name": "Get Task Stats",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/tasks/stats",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{token}}" }]
+    },
+    {
+      "name": "Get Task By ID",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{token}}" }]
+    },
+    {
+      "name": "Create Task",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/tasks",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "content": {
+          "title": "Complete project documentation",
+          "description": "Write README and API docs",
+          "priority": "high",
+          "dueDate": "2026-08-20",
+          "status": "pending",
+          "assignedUser": "{{userId}}"
+        }
+      }
+    },
+    {
+      "name": "Update Task",
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "content": {
+          "title": "Complete project documentation",
+          "description": "Write README and API docs - updated",
+          "priority": "medium",
+          "dueDate": "2026-08-25",
+          "status": "in_progress",
+          "assignedUser": "{{userId}}"
+        }
+      }
+    },
+    {
+      "name": "Delete Task",
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{token}}" }]
+    }
+  ],
+  "variables": [
+    { "name": "baseUrl", "value": "http://localhost:5000" },
+    { "name": "token", "value": "" },
+    { "name": "taskId", "value": "" },
+    { "name": "userId", "value": "" }
+  ]
+}
